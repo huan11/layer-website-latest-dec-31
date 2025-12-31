@@ -233,9 +233,9 @@ export const UpcomingCourts = () => {
           </div>
         </div>
       </CardHeader>
-      <CardContent className="p-0 flex-1 overflow-auto">
+      <CardContent className="p-0 flex-1 overflow-auto flex flex-col">
         {/* Calendar Grid Header */}
-        <div className="grid grid-cols-7 border-b border-border bg-muted/20">
+        <div className="grid grid-cols-7 border-b border-border bg-muted/20 flex-shrink-0">
           {['一', '二', '三', '四', '五', '六', '日'].map(day => (
             <div key={day} className="text-xs text-muted-foreground py-2 text-center font-medium border-r border-border last:border-r-0">
               {day}
@@ -244,7 +244,7 @@ export const UpcomingCourts = () => {
         </div>
 
         {/* Calendar Grid Body */}
-        <div className="grid grid-cols-7 auto-rows-fr bg-card">
+        <div className="grid grid-cols-7 flex-1 bg-card auto-rows-fr">
           {calendarDays.map((day, idx) => {
             const isCurrentMonth = isSameMonth(day, currentMonth);
             const isToday = isSameDay(day, today);
@@ -255,7 +255,7 @@ export const UpcomingCourts = () => {
               <div
                 key={day.toISOString()}
                 className={`
-                  min-h-[80px] p-1 border-b border-r border-border last:border-r-0 relative group transition-colors cursor-pointer
+                  p-1 border-b border-r border-border last:border-r-0 relative group transition-colors cursor-pointer flex flex-col
                   ${!isCurrentMonth ? 'bg-muted/10' : 'bg-card'}
                   ${isSelected ? 'bg-primary/5 ring-1 ring-inset ring-primary/20' : ''}
                   ${isToday ? 'bg-primary/5' : ''}
@@ -264,7 +264,7 @@ export const UpcomingCourts = () => {
                 onClick={() => setSelectedDate(day)}
               >
                 <div className={`
-                  text-xs font-medium mb-1 flex justify-between items-center px-1
+                  text-xs font-medium mb-1 flex justify-between items-center px-1 flex-shrink-0
                   ${!isCurrentMonth ? 'text-muted-foreground/40' : 'text-muted-foreground'}
                   ${isToday ? 'text-primary font-bold' : ''}
                 `}>

@@ -19,7 +19,7 @@ const Index = () => {
                 苏律师，新年好！
               </h1>
               <p className="text-sm text-muted-foreground">
-                此刻全国共有 <span className="font-bold text-foreground">13,582</span> 名律师在这里和你一起工作
+                此刻全国共有 <span className="font-bold text-foreground">13,582</span> 名律师在这里和你一样默默努力
               </p>
             </div>
             <div className="w-[400px]">
