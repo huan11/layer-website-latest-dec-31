@@ -16,7 +16,9 @@ const CaseDetailPage = () => {
   } = useParams();
   const navigate = useNavigate();
   const legalCase = mockCases.find(c => c.id === id);
-  const workRecords = mockWorkRecords.filter(r => r.caseId === id);
+  const workRecords = mockWorkRecords
+    .filter(r => r.caseId === id)
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
   if (!legalCase) {
     return <Layout>
         <div className="text-center py-12">
@@ -117,29 +119,33 @@ const CaseDetailPage = () => {
                   添加记录
                 </Button>
               </div>
-              <div className="divide-y-2 divide-border">
-                {workRecords.length > 0 ? workRecords.map(record => <div key={record.id} className="p-4">
-                      <div className="flex items-start justify-between">
-                        <div>
-                          <div className="flex items-center gap-2 mb-2">
-                            <span className="px-2 py-0.5 text-xs font-bold bg-accent">
-                              {record.type}
-                            </span>
-                            <span className="text-sm text-muted-foreground flex items-center gap-1">
-                              <Calendar className="w-3 h-3" />
-                              {record.date}
-                            </span>
-                            <span className="text-sm text-muted-foreground flex items-center gap-1">
-                              <Clock className="w-3 h-3" />
-                              {record.duration}小时
-                            </span>
+              <div className="p-6">
+                {workRecords.length > 0 ? (
+                  <div className="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-slate-300 before:to-transparent">
+                    {workRecords.map(record => (
+                      <div key={record.id} className="relative flex items-center justify-between md:justify-normal group is-active">
+                        <div className="flex items-center justify-center w-10 h-10 rounded-full border border-white bg-slate-300 group-[.is-active]:bg-black text-slate-500 group-[.is-active]:text-emerald-50 shadow shrink-0 z-10">
+                          <Calendar className="w-5 h-5 text-white" />
+                        </div>
+                        <div className="w-[calc(100%-4rem)] ml-4 p-4 rounded bg-card">
+                          <div className="flex items-center justify-between space-x-2 mb-1">
+                            <div className="font-bold text-slate-900">{record.type}</div>
+                            <time className="font-caveat font-medium text-indigo-500">{record.date}</time>
                           </div>
-                          <p>{record.content}</p>
+                          <div className="text-slate-500">{record.content}</div>
+                          <div className="mt-2 text-xs text-muted-foreground flex items-center gap-1">
+                            <Clock className="w-3 h-3" />
+                            {record.duration}小时
+                          </div>
                         </div>
                       </div>
-                    </div>) : <div className="p-8 text-center text-muted-foreground">
+                    ))}
+                  </div>
+                ) : (
+                  <div className="p-8 text-center text-muted-foreground">
                     暂无工作记录
-                  </div>}
+                  </div>
+                )}
               </div>
             </div>
           </div>

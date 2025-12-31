@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { LegalCase } from '@/types/case';
-import { Calendar, User, Building, FileText } from 'lucide-react';
+import { Calendar, User, Building, FileText, Banknote } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 interface CaseCardProps {
@@ -19,6 +19,7 @@ const typeStyles: Record<LegalCase['caseType'], string> = {
   '刑事': 'border-destructive',
   '行政': 'border-accent',
   '仲裁': 'border-muted',
+  '非诉': 'border-green-500',
   '其他': 'border-border',
 };
 
@@ -53,17 +54,35 @@ export const CaseCard = ({ legalCase }: CaseCardProps) => {
       <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
         <div className="flex items-center gap-2 text-muted-foreground">
           <User className="w-4 h-4" />
-          <span>当事人: {legalCase.client}</span>
+          <span>{legalCase.caseType === '非诉' ? '服务对象' : '当事人'}: {legalCase.client}</span>
         </div>
         <div className="flex items-center gap-2 text-muted-foreground">
-          <Building className="w-4 h-4" />
-          <span className="truncate">{legalCase.court}</span>
+          {legalCase.caseType === '非诉' ? (
+            <>
+              <User className="w-4 h-4" />
+              <span className="truncate">联系人: {legalCase.opposingParty?.split('\n')[0] || '-'}</span>
+            </>
+          ) : (
+            <>
+              <Building className="w-4 h-4" />
+              <span className="truncate">{legalCase.court || '未填写法院'}</span>
+            </>
+          )}
         </div>
         <div className="flex items-center gap-2 text-muted-foreground">
           <Calendar className="w-4 h-4" />
-          <span>立案日期: {legalCase.filingDate}</span>
+          <span>
+            {legalCase.caseType === '非诉' 
+              ? `周期: ${legalCase.servicePeriod || '-'}`
+              : `立案: ${legalCase.filingDate || '-'}`
+            }
+          </span>
         </div>
-        <div className="flex justify-end">
+        <div className="flex items-center gap-2 text-muted-foreground">
+          <Banknote className="w-4 h-4" />
+          <span>金额: {legalCase.caseAmount ? `¥${legalCase.caseAmount.toLocaleString()}` : '-'}</span>
+        </div>
+        <div className="flex justify-end col-span-2">
           <Button
             variant="outline"
             size="sm"

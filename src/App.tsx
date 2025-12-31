@@ -23,7 +23,7 @@ const App = () => (
       {/* 豆包 AI 聊天助手 - 请替换为你的 bot_id 和 token */}
       <CozeChat
         botId="7584110420060192804"
-        token="cztei_la2HVdFFeX2DieDudnTCaVwfapmbVVaCqgVLrGDBCG1qB4vD5mVnbVaNFA5qSQ9tr"
+        token="cztei_qIbMvZKZ7bjq5jonpQVYHZvKSS13Q3aZS6l1LIZ9jb7NPR9u64ZpwxusjKs9JWT4q"
         title="律师助理"
       />
       <BrowserRouter>

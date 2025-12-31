@@ -44,18 +44,6 @@ export const TemplateCard = ({ template, isSelected, onClick }: TemplateCardProp
         <div className="flex-1">
           <h3 className="font-bold text-lg">{template.name}</h3>
           <p className="text-sm text-muted-foreground mt-1">{template.description}</p>
-          <div className="flex flex-wrap gap-2 mt-3">
-            {template.variables.slice(0, 3).map((variable) => (
-              <span key={variable} className="px-2 py-0.5 text-xs bg-accent font-mono">
-                {variable}
-              </span>
-            ))}
-            {template.variables.length > 3 && (
-              <span className="px-2 py-0.5 text-xs bg-accent font-mono">
-                +{template.variables.length - 3}
-              </span>
-            )}
-          </div>
           {recentClients.length > 0 && (
             <div className="mt-3 text-xs text-muted-foreground">
               <span>最近: </span>

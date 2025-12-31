@@ -14,7 +14,9 @@ const CasesPage = () => {
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [typeFilter, setTypeFilter] = useState<string>('all');
 
-  const filteredCases = mockCases.filter((legalCase) => {
+  const [cases, setCases] = useState<LegalCase[]>(mockCases);
+
+  const filteredCases = cases.filter((legalCase) => {
     const matchesSearch =
       legalCase.caseName.toLowerCase().includes(searchQuery.toLowerCase()) ||
       legalCase.caseNumber.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -32,10 +34,10 @@ const CasesPage = () => {
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b-2 border-border pb-6">
           <div>
-            <h1 className="text-4xl font-bold tracking-tight">项目库</h1>
+            <h1 className="text-4xl font-bold tracking-tight">我的项目库</h1>
             <p className="text-muted-foreground mt-2">管理所有项目信息和工作记录</p>
           </div>
-          <Link to="/cases/new">
+          <Link to="/cases/new" state={{ currentCases: cases }}>
             <Button className="shadow-xs hover:shadow-sm">
               <Plus className="w-4 h-4 mr-2" />
               新建项目

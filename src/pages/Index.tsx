@@ -1,52 +1,50 @@
 import { Layout } from '@/components/layout/Layout';
-import { StatCard } from '@/components/dashboard/StatCard';
 import { RecentCases } from '@/components/dashboard/RecentCases';
 import { UpcomingCourts } from '@/components/dashboard/UpcomingCourts';
 import { DeadlineReminders } from '@/components/dashboard/DeadlineReminders';
-import { TodoList } from '@/components/dashboard/TodoList';
 import { NoticeBar } from '@/components/dashboard/NoticeBar';
+import { TodoList } from '@/components/dashboard/TodoList';
+import { QuickNote } from '@/components/dashboard/QuickNote';
 import { mockCases } from '@/data/mockData';
-import { Clock, CheckCircle, Archive } from 'lucide-react';
+
 const Index = () => {
-  const stats = {
-    ongoing: mockCases.filter(c => c.status === '进行中').length,
-    nonLitigation: 5, // Mock data for non-litigation cases
-    archived: mockCases.filter(c => c.status === '已结案').length
-  };
-  return <Layout>
-      <div className="space-y-8">
+  return (
+    <Layout>
+      <div className="space-y-4">
         {/* Header */}
-        <div className="border-b-2 border-border pb-8">
-          <div className="flex flex-col lg:flex-row lg:items-center gap-8 mb-4">
-            <h1 className="text-4xl font-bold tracking-tight">
-              你好，张律师！
-            </h1>
-            <NoticeBar />
+        <div className="border-b-2 border-border pb-4">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-2">
+            <div className="flex flex-col gap-1 self-start mt-2">
+              <h1 className="text-4xl font-bold tracking-tight">
+                苏律师，新年好！
+              </h1>
+              <p className="text-sm text-muted-foreground">
+                此刻全国共有 <span className="font-bold text-foreground">13,582</span> 名律师在这里和你一起工作
+              </p>
+            </div>
+            <div className="w-[400px]">
+              <DeadlineReminders />
+            </div>
           </div>
-          <p className="text-muted-foreground text-lg ml-1">欢迎回来，今天是 {new Date().toLocaleDateString('zh-CN', {
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric',
-            weekday: 'long'
-          })}</p>
+          <NoticeBar />
         </div>
         
-        <div className="flex flex-col lg:flex-row gap-8 mb-8">
-            <UpcomingCourts />
-            <DeadlineReminders />
-            <TodoList />
-        </div>
-
-        {/* Stats Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <StatCard title="进行中的诉讼案件" value={stats.ongoing} icon={<Clock className="w-6 h-6" />} subtitle="正在处理" showNewCase />
-          <StatCard title="进行中的非诉/项目" value={stats.nonLitigation} icon={<CheckCircle className="w-6 h-6" />} subtitle="正在处理" />
-          <StatCard title="归档项目" value={stats.archived} icon={<Archive className="w-6 h-6" />} subtitle="已结案" />
+        <div className="flex flex-col lg:flex-row gap-8 mb-8 items-stretch">
+            <div className="w-full lg:w-1/4 h-full">
+                <QuickNote />
+            </div>
+            <div className="w-full lg:w-2/4 h-full">
+                <UpcomingCourts />
+            </div>
+            <div className="w-full lg:w-1/4 h-full">
+                <TodoList />
+            </div>
         </div>
 
         {/* Main Content */}
         <RecentCases cases={mockCases} />
       </div>
-    </Layout>;
+    </Layout>
+  );
 };
 export default Index;
